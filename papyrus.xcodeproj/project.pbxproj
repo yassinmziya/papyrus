@@ -1,0 +1,651 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		78DF7EB030967E6900FB62AC /* MarkdownEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 78DF7EAF30967E6900FB62AC /* MarkdownEngine */; };
+		78DF7EB9309686DD00FB62AC /* MarkdownEngineCodeBlocks in Frameworks */ = {isa = PBXBuildFile; productRef = 78DF7EB8309686DD00FB62AC /* MarkdownEngineCodeBlocks */; };
+		78DF7EBC30968F8E00FB62AC /* MCP in Frameworks */ = {isa = PBXBuildFile; productRef = 78DF7EBB30968F8E00FB62AC /* MCP */; };
+		78DF7EC23096A79000FB62AC /* FlyingFox in Frameworks */ = {isa = PBXBuildFile; productRef = 78DF7EC13096A79000FB62AC /* FlyingFox */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		78DF7E943096796100FB62AC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 78DF7E7E3096796000FB62AC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 78DF7E853096796000FB62AC;
+			remoteInfo = papyrus;
+		};
+		78DF7E9E3096796100FB62AC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 78DF7E7E3096796000FB62AC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 78DF7E853096796000FB62AC;
+			remoteInfo = papyrus;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		78DF7E863096796000FB62AC /* papyrus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = papyrus.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		78DF7E933096796100FB62AC /* papyrusTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = papyrusTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		78DF7E9D3096796100FB62AC /* papyrusUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = papyrusUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		78DF7E883096796000FB62AC /* papyrus */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = papyrus;
+			sourceTree = "<group>";
+		};
+		78DF7E963096796100FB62AC /* papyrusTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = papyrusTests;
+			sourceTree = "<group>";
+		};
+		78DF7EA03096796100FB62AC /* papyrusUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = papyrusUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		78DF7E833096796000FB62AC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				78DF7EBC30968F8E00FB62AC /* MCP in Frameworks */,
+				78DF7EB9309686DD00FB62AC /* MarkdownEngineCodeBlocks in Frameworks */,
+				78DF7EB030967E6900FB62AC /* MarkdownEngine in Frameworks */,
+				78DF7EC23096A79000FB62AC /* FlyingFox in Frameworks */,
+			);
+		};
+		78DF7E903096796100FB62AC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		78DF7E9A3096796100FB62AC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		78DF7E7D3096796000FB62AC = {
+			isa = PBXGroup;
+			children = (
+				78DF7E883096796000FB62AC /* papyrus */,
+				78DF7E963096796100FB62AC /* papyrusTests */,
+				78DF7EA03096796100FB62AC /* papyrusUITests */,
+				78DF7EB7309686DD00FB62AC /* Frameworks */,
+				78DF7E873096796000FB62AC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		78DF7E873096796000FB62AC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				78DF7E863096796000FB62AC /* papyrus.app */,
+				78DF7E933096796100FB62AC /* papyrusTests.xctest */,
+				78DF7E9D3096796100FB62AC /* papyrusUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		78DF7EB7309686DD00FB62AC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		78DF7E853096796000FB62AC /* papyrus */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 78DF7EA53096796100FB62AC /* Build configuration list for PBXNativeTarget "papyrus" */;
+			buildPhases = (
+				78DF7E823096796000FB62AC /* Sources */,
+				78DF7E833096796000FB62AC /* Frameworks */,
+				78DF7E843096796000FB62AC /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				78DF7E883096796000FB62AC /* papyrus */,
+			);
+			name = papyrus;
+			packageProductDependencies = (
+				78DF7EAF30967E6900FB62AC /* MarkdownEngine */,
+				78DF7EB8309686DD00FB62AC /* MarkdownEngineCodeBlocks */,
+				78DF7EBB30968F8E00FB62AC /* MCP */,
+				78DF7EC13096A79000FB62AC /* FlyingFox */,
+			);
+			productName = papyrus;
+			productReference = 78DF7E863096796000FB62AC /* papyrus.app */;
+			productType = "com.apple.product-type.application";
+		};
+		78DF7E923096796100FB62AC /* papyrusTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 78DF7EA83096796100FB62AC /* Build configuration list for PBXNativeTarget "papyrusTests" */;
+			buildPhases = (
+				78DF7E8F3096796100FB62AC /* Sources */,
+				78DF7E903096796100FB62AC /* Frameworks */,
+				78DF7E913096796100FB62AC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				78DF7E953096796100FB62AC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				78DF7E963096796100FB62AC /* papyrusTests */,
+			);
+			name = papyrusTests;
+			productName = papyrusTests;
+			productReference = 78DF7E933096796100FB62AC /* papyrusTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		78DF7E9C3096796100FB62AC /* papyrusUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 78DF7EAB3096796100FB62AC /* Build configuration list for PBXNativeTarget "papyrusUITests" */;
+			buildPhases = (
+				78DF7E993096796100FB62AC /* Sources */,
+				78DF7E9A3096796100FB62AC /* Frameworks */,
+				78DF7E9B3096796100FB62AC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				78DF7E9F3096796100FB62AC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				78DF7EA03096796100FB62AC /* papyrusUITests */,
+			);
+			name = papyrusUITests;
+			productName = papyrusUITests;
+			productReference = 78DF7E9D3096796100FB62AC /* papyrusUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		78DF7E7E3096796000FB62AC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2710;
+				TargetAttributes = {
+					78DF7E853096796000FB62AC = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					78DF7E923096796100FB62AC = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 78DF7E853096796000FB62AC;
+					};
+					78DF7E9C3096796100FB62AC = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 78DF7E853096796000FB62AC;
+					};
+				};
+			};
+			buildConfigurationList = 78DF7E813096796000FB62AC /* Build configuration list for PBXProject "papyrus" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 78DF7E7D3096796000FB62AC;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				78DF7EAE30967E6900FB62AC /* XCRemoteSwiftPackageReference "swift-markdown-engine" */,
+				78DF7EBA30968F8E00FB62AC /* XCRemoteSwiftPackageReference "swift-sdk" */,
+				78DF7EC03096A68D00FB62AC /* XCRemoteSwiftPackageReference "FlyingFox" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 78DF7E873096796000FB62AC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				78DF7E853096796000FB62AC /* papyrus */,
+				78DF7E923096796100FB62AC /* papyrusTests */,
+				78DF7E9C3096796100FB62AC /* papyrusUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		78DF7E843096796000FB62AC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		78DF7E913096796100FB62AC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		78DF7E9B3096796100FB62AC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		78DF7E823096796000FB62AC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		78DF7E8F3096796100FB62AC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		78DF7E993096796100FB62AC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		78DF7E953096796100FB62AC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 78DF7E853096796000FB62AC /* papyrus */;
+			targetProxy = 78DF7E943096796100FB62AC /* PBXContainerItemProxy */;
+		};
+		78DF7E9F3096796100FB62AC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 78DF7E853096796000FB62AC /* papyrus */;
+			targetProxy = 78DF7E9E3096796100FB62AC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		78DF7EA33096796100FB62AC /* Debug configuration for PBXProject "papyrus" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = FHXSPA8M8R;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.6;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		78DF7EA43096796100FB62AC /* Release configuration for PBXProject "papyrus" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = FHXSPA8M8R;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.6;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		78DF7EA63096796100FB62AC /* Debug configuration for PBXNativeTarget "papyrus" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FHXSPA8M8R;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yassinmziya.papyrus;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		78DF7EA73096796100FB62AC /* Release configuration for PBXNativeTarget "papyrus" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FHXSPA8M8R;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yassinmziya.papyrus;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		78DF7EA93096796100FB62AC /* Debug configuration for PBXNativeTarget "papyrusTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FHXSPA8M8R;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yassinmziya.papyrusTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/papyrus.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/papyrus";
+			};
+			name = Debug;
+		};
+		78DF7EAA3096796100FB62AC /* Release configuration for PBXNativeTarget "papyrusTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FHXSPA8M8R;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yassinmziya.papyrusTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/papyrus.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/papyrus";
+			};
+			name = Release;
+		};
+		78DF7EAC3096796100FB62AC /* Debug configuration for PBXNativeTarget "papyrusUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FHXSPA8M8R;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yassinmziya.papyrusUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = papyrus;
+			};
+			name = Debug;
+		};
+		78DF7EAD3096796100FB62AC /* Release configuration for PBXNativeTarget "papyrusUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FHXSPA8M8R;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yassinmziya.papyrusUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = papyrus;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		78DF7E813096796000FB62AC /* Build configuration list for PBXProject "papyrus" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				78DF7EA33096796100FB62AC /* Debug configuration for PBXProject "papyrus" */,
+				78DF7EA43096796100FB62AC /* Release configuration for PBXProject "papyrus" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		78DF7EA53096796100FB62AC /* Build configuration list for PBXNativeTarget "papyrus" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				78DF7EA63096796100FB62AC /* Debug configuration for PBXNativeTarget "papyrus" */,
+				78DF7EA73096796100FB62AC /* Release configuration for PBXNativeTarget "papyrus" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		78DF7EA83096796100FB62AC /* Build configuration list for PBXNativeTarget "papyrusTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				78DF7EA93096796100FB62AC /* Debug configuration for PBXNativeTarget "papyrusTests" */,
+				78DF7EAA3096796100FB62AC /* Release configuration for PBXNativeTarget "papyrusTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		78DF7EAB3096796100FB62AC /* Build configuration list for PBXNativeTarget "papyrusUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				78DF7EAC3096796100FB62AC /* Debug configuration for PBXNativeTarget "papyrusUITests" */,
+				78DF7EAD3096796100FB62AC /* Release configuration for PBXNativeTarget "papyrusUITests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		78DF7EAE30967E6900FB62AC /* XCRemoteSwiftPackageReference "swift-markdown-engine" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/nodes-app/swift-markdown-engine";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.15.0;
+			};
+		};
+		78DF7EBA30968F8E00FB62AC /* XCRemoteSwiftPackageReference "swift-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/modelcontextprotocol/swift-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.12.1;
+			};
+		};
+		78DF7EC03096A68D00FB62AC /* XCRemoteSwiftPackageReference "FlyingFox" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swhitty/FlyingFox.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.27.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		78DF7EAF30967E6900FB62AC /* MarkdownEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 78DF7EAE30967E6900FB62AC /* XCRemoteSwiftPackageReference "swift-markdown-engine" */;
+			productName = MarkdownEngine;
+		};
+		78DF7EB8309686DD00FB62AC /* MarkdownEngineCodeBlocks */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 78DF7EAE30967E6900FB62AC /* XCRemoteSwiftPackageReference "swift-markdown-engine" */;
+			productName = MarkdownEngineCodeBlocks;
+		};
+		78DF7EBB30968F8E00FB62AC /* MCP */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 78DF7EBA30968F8E00FB62AC /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = MCP;
+		};
+		78DF7EC13096A79000FB62AC /* FlyingFox */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 78DF7EC03096A68D00FB62AC /* XCRemoteSwiftPackageReference "FlyingFox" */;
+			productName = FlyingFox;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 78DF7E7E3096796000FB62AC /* Project object */;
+	validationLevel = 1;
+}
