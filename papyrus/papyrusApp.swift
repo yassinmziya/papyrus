@@ -5,19 +5,57 @@
 //  Created by Yassin Mziya on 10/31/26.
 //
 
+import SwiftData
 import SwiftUI
 
 @main
 struct papyrusApp: App {
-    
-    private let mcpServerManager = MCPServerManager()
-    
+
+    private let modelContainer: ModelContainer
+
+    init() {
+        let configuration = ModelConfiguration(cloudKitDatabase: .none)
+        do {
+            modelContainer = try ModelContainer(for: Note.self, configurations: configuration)
+        } catch {
+            // Falling back to an in-memory store would silently discard notes the user
+            // believes are saved, so fail loudly until there is a recoverable startup UI.
+            fatalError("Could not open the papyrus note store: \(error)")
+        }
+    }
+
     var body: some Scene {
-        WindowGroup {
-            ContentView()
-                .task {
-                    await mcpServerManager.startServer()
-                }
+        Window("Bootstrap", id: "bootstrap-view") {
+            BootstrapView()
+        }
+        .modelContainer(modelContainer)
+        
+        WindowGroup(for: Note.ID.self) { $noteId in
+            if let noteId {
+                NoteView(noteID: noteId)
+            }
+        }
+        .modelContainer(modelContainer)
+        .commands {
+            NoteCommands(modelContainer: modelContainer)
+        }
+        .restorationBehavior(.disabled)
+    }
+}
+
+struct NoteCommands: Commands {
+    @Environment(\.openWindow) private var openWindow
+    let modelContainer: ModelContainer
+
+    var body: some Commands {
+        // Replaces the default File > New Window (⌘N) menu item
+        CommandGroup(replacing: .newItem) {
+            Button("New Note") {
+                let note = Note()
+                modelContainer.mainContext.insert(note)
+                openWindow(value: note.id)
+            }
+            .keyboardShortcut("n", modifiers: .command)
         }
     }
 }

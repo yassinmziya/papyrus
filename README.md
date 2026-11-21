@@ -28,7 +28,7 @@ then **File > Packages > Resolve Package Versions**.
 
 ## Checking the MCP server
 
-The app starts an HTTP server on `127.0.0.1:7777` when it launches. With the app running:
+The MCP server listens on `127.0.0.1:7777`. Nothing calls `MCPServerManager.shared.startServer()` at launch right now, so this check fails until that is wired back up. Once it is running:
 
 ```sh
 curl http://127.0.0.1:7777/health
@@ -40,9 +40,11 @@ MCP requests go to `POST http://127.0.0.1:7777/mcp`.
 
 | Path | What it is |
 | --- | --- |
-| `papyrus/papyrusApp.swift` | App entry point. Starts the MCP server on launch. |
+| `papyrus/papyrusApp.swift` | App entry point. Owns the SwiftData container, declares one window per note, and adds File > New Note (⌘N). |
+| `papyrus/Note.swift` | The `Note` SwiftData model. Stores raw markdown plus metadata. |
+| `papyrus/BootstrapView.swift` | Launch window that reopens a window for every saved note. |
+| `papyrus/NoteView.swift` | The editor for a single note. |
 | `papyrus/MCPServerManager.swift` | MCP server, tool definitions, and HTTP routes. |
-| `papyrus/ContentView.swift` | The note UI. |
 | `papyrusTests/` | Unit tests. Run with ⌘U. |
 | `papyrusUITests/` | UI tests. |
 
