@@ -19,6 +19,11 @@ struct BootstrapView: View {
                     openWindow(value: note.id)
                 }
             }
+            .onChange(of: notes.map(\.id)) { oldIDs, newIDs in
+                for id in Set(newIDs).subtracting(oldIDs) {
+                    openWindow(value: id)
+                }
+            }
     }
 }
 

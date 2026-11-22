@@ -22,6 +22,11 @@ struct papyrusApp: App {
             // believes are saved, so fail loudly until there is a recoverable startup UI.
             fatalError("Could not open the papyrus note store: \(error)")
         }
+
+        let noteRepository = NoteRepository(modelContainer: modelContainer)
+        Task {
+            await MCPServerManager.shared.startServer(noteRepository: noteRepository)
+        }
     }
 
     var body: some Scene {
@@ -45,15 +50,21 @@ struct papyrusApp: App {
 
 struct NoteCommands: Commands {
     @Environment(\.openWindow) private var openWindow
-    let modelContainer: ModelContainer
+    private let noteRepository: NoteRepository
+
+    init(modelContainer: ModelContainer) {
+        noteRepository = NoteRepository(modelContainer: modelContainer)
+    }
 
     var body: some Commands {
         // Replaces the default File > New Window (⌘N) menu item
         CommandGroup(replacing: .newItem) {
             Button("New Note") {
-                let note = Note()
-                modelContainer.mainContext.insert(note)
-                openWindow(value: note.id)
+                guard let noteID = try? noteRepository.create() else {
+                    print("Failed to create new note")
+                    return
+                }
+                openWindow(value: noteID)
             }
             .keyboardShortcut("n", modifiers: .command)
         }

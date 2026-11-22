@@ -28,23 +28,26 @@ then **File > Packages > Resolve Package Versions**.
 
 ## Checking the MCP server
 
-The MCP server listens on `127.0.0.1:7777`. Nothing calls `MCPServerManager.shared.startServer()` at launch right now, so this check fails until that is wired back up. Once it is running:
+The MCP server starts at launch and listens on `127.0.0.1:7777`. Only one running copy of the app can hold that port.
 
 ```sh
 curl http://127.0.0.1:7777/health
 ```
 
-MCP requests go to `POST http://127.0.0.1:7777/mcp`.
+Point agents at `http://127.0.0.1:7777/mcp` with the HTTP (streamable) transport. Each agent gets its own session, keyed by the `Mcp-Session-Id` header. The `new_note` tool creates a note and opens its window.
 
 ## Project layout
 
 | Path | What it is |
 | --- | --- |
-| `papyrus/papyrusApp.swift` | App entry point. Owns the SwiftData container, declares one window per note, and adds File > New Note (⌘N). |
+| `papyrus/app/papyrusApp.swift` | App entry point. Owns the SwiftData container, starts the MCP server, declares one window per note, and adds File > New Note (⌘N). |
+| `papyrus/app/BootstrapView.swift` | Launch window that reopens a window for every saved note and opens one for each new note. |
 | `papyrus/Note.swift` | The `Note` SwiftData model. Stores raw markdown plus metadata. |
-| `papyrus/BootstrapView.swift` | Launch window that reopens a window for every saved note. |
+| `papyrus/NoteRepository.swift` | Main-actor access to notes, shared by the menu and MCP tools. |
 | `papyrus/NoteView.swift` | The editor for a single note. |
-| `papyrus/MCPServerManager.swift` | MCP server, tool definitions, and HTTP routes. |
+| `papyrus/mcp/MCPServerManager.swift` | HTTP routes, MCP server setup, and tool handlers. |
+| `papyrus/mcp/MCPSessionRouter.swift` | Gives each agent its own MCP server and transport, keyed by session ID. |
+| `papyrus/utils/` | Small shared extensions. |
 | `papyrusTests/` | Unit tests. Run with ⌘U. |
 | `papyrusUITests/` | UI tests. |
 
