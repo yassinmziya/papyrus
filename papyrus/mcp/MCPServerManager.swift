@@ -57,44 +57,26 @@ class MCPServerManager {
     }
 
     private nonisolated static func registerTools(on server: Server, noteRepository: NoteRepository) async {
+        let tools: [any MCPTool] = [
+            NewNoteTool(noteRepository: noteRepository),
+            ListNotesTool(noteRepository: noteRepository),
+            GetNoteTool(noteRepository: noteRepository),
+            UpdateNoteTool(noteRepository: noteRepository),
+        ]
+        let toolsByName = Dictionary(uniqueKeysWithValues: tools.map { ($0.definition.name, $0) })
+
         await server.withMethodHandler(ListTools.self) { _ in
-            let tools = [
-                Tool(
-                    name: "new_note",
-                    description: "Creates a new note in the app. Accepts optional title and body fields; if omitted, starts an empty note ready for editing.",
-                    inputSchema: .object([
-                        "type": .string("object"),
-                        "properties": .object([
-                            "title": .object([
-                                "type": .string("string"),
-                                "description": .string("The title to use for the new note")
-                            ]),
-                            "body": .object([
-                                "type": .string("string"),
-                                "description": .string("The markdown body for the new note")
-                            ])
-                        ])
-                    ])
-                )
-            ]
-            return .init(tools: tools)
+            .init(tools: tools.map(\.definition))
         }
 
         await server.withMethodHandler(CallTool.self) { params in
-            guard params.name == "new_note" else {
-                return .init(content: [.text("Unknown tool: \(params.name)")], isError: true)
+            guard let tool = toolsByName[params.name] else {
+                return .failure("Unknown tool: \(params.name)")
             }
-
-            let title = params.arguments?["title"]?.stringValue
-            let body = params.arguments?["body"]?.stringValue ?? ""
-            // Note derives its title from the first line, so a title becomes a heading.
-            let markdown = title.map { "# \($0)\n\n\(body)" } ?? body
-
             do {
-                let id = try await noteRepository.create(markdown: markdown)
-                return .init(content: [.text("Created note \(id).")])
+                return try await tool.call(arguments: params.arguments)
             } catch {
-                return .init(content: [.text("Failed to save note: \(error)")], isError: true)
+                return .failure("\(params.name) failed: \(error)")
             }
         }
     }
