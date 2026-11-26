@@ -22,53 +22,43 @@ final class NoteRepository {
         return note.id
     }
     
-    func getNoteSummaries() throws -> NoteSummaries {
-        let fetchDescriptor = FetchDescriptor<Note>()
-        let notes = try context.fetch(fetchDescriptor)
-        return NoteSummaries(notes: notes.map({
-            NoteSummary(id: $0.id, title: $0.title, updatedAt: $0.updatedAt)
-        }))
-    }
-    
-    func getNoteDetail(id: UUID) throws -> NoteDetails? {
-        let predicate: Predicate<Note> = #Predicate {
-            $0.id == id
-        }
-        let fetchDescriptor = FetchDescriptor<Note>(predicate: predicate)
-        let noteDetail = try context.fetch(fetchDescriptor).first.map {
-            NoteDetails(id: $0.id, title: $0.title, markdown: $0.markdown, updatedAt: $0.updatedAt)
-        }
-        return noteDetail
+    func getNoteIDs() throws -> [UUID] {
+        try context.fetch(FetchDescriptor<Note>()).map(\.id)
     }
 
-    func updateNote(id: UUID, markdown: String) throws -> NoteDetails? {
+    func updateNote(id: UUID, markdown: String) throws {
         let predicate: Predicate<Note> = #Predicate {
             $0.id == id
         }
         let fetchDescriptor = FetchDescriptor<Note>(predicate: predicate)
         guard let note = try context.fetch(fetchDescriptor).first else {
-            return nil
+            throw NoteRepositoryError.noteNotFound(id)
         }
 
-        note.updateMarkdown(markdown)
+        updateNote(note, markdown: markdown)
         try context.save()
-        return NoteDetails(id: note.id, title: note.title, markdown: note.markdown, updatedAt: note.updatedAt)
+    }
+
+    func updateNote(_ note: Note, markdown: String) {
+        note.updateMarkdown(markdown)
+    }
+
+    func deleteNote(_ note: Note) {
+        context.delete(note)
+    }
+
+    func updateFrame(_ note: Note, frameDescriptor: String) {
+        note.frameDescriptor = frameDescriptor
     }
 }
 
-struct NoteSummaries: Encodable, Sendable {
-    let notes: [NoteSummary]
-}
+enum NoteRepositoryError: LocalizedError {
+    case noteNotFound(UUID)
 
-struct NoteSummary: Encodable, Sendable {
-    let id: Note.ID
-    let title: String?
-    let updatedAt: Date
-}
-
-struct NoteDetails: Encodable, Sendable {
-    let id: Note.ID
-    let title: String?
-    let markdown: String
-    let updatedAt: Date
+    var errorDescription: String? {
+        switch self {
+        case .noteNotFound(let id):
+            return "No note found with id \(id)."
+        }
+    }
 }

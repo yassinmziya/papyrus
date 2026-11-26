@@ -11,10 +11,11 @@ import SwiftData
 import SwiftUI
 
 struct NoteView: View {
-    @Environment(\.modelContext) private var modelContext
     @Query private var notes: [Note]
+    private let repository: NoteRepository
     
-    init(noteID: Note.ID) {
+    init(noteID: Note.ID, repository: NoteRepository) {
+        self.repository = repository
         var descriptor = FetchDescriptor<Note>(
             predicate: #Predicate { $0.id == noteID }
         )
@@ -25,21 +26,20 @@ struct NoteView: View {
     var body: some View {
         Group {
             if let note = notes.first {
-                NoteContentView(note: note)
+                NoteContentView(note: note, repository: repository)
             }
         }
         .onDisappear {
             if let note = notes.first {
-                modelContext.delete(note)
+                repository.deleteNote(note)
             }
         }
     }
 }
 
 private struct NoteContentView: View {
-    @Environment(\.modelContext) private var modelContext
     let note: Note
-//    @State var text = ""
+    let repository: NoteRepository
     
     let configuration = {
         var configuration = MarkdownEditorConfiguration.default
@@ -57,7 +57,7 @@ private struct NoteContentView: View {
                     note.markdown
                 },
                 set: {
-                    note.updateMarkdown($0)
+                    repository.updateNote(note, markdown: $0)
                 }),
             configuration: configuration,
             fontSize: 12
@@ -65,18 +65,18 @@ private struct NoteContentView: View {
         .padding(.halfX)
         .background {
             WindowFrameSaver(initialFrame: note.frameDescriptor) { frameDescriptor in
-                note.frameDescriptor = frameDescriptor
+                repository.updateFrame(note, frameDescriptor: frameDescriptor)
             }
         }
     }
 }
 
 #Preview {
+    let configuration = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+    let container = try! ModelContainer(for: Note.self, configurations: configuration)
+    let repository = NoteRepository(modelContainer: container)
     let note = Note()
-    NoteView(noteID: note.id)
-        .modelContainer(for: Note.self, inMemory: true) { result in
-            if case .success(let container) = result {
-                container.mainContext.insert(note)
-            }
-        }
+    container.mainContext.insert(note)
+    return NoteView(noteID: note.id, repository: repository)
+        .modelContainer(container)
 }

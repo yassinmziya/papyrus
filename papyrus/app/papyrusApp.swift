@@ -13,6 +13,7 @@ struct papyrusApp: App {
     @Environment(\.openWindow) var openWindow
     @State private var noteWindowCoordinator: NoteWindowCoordinator
     private let modelContainer: ModelContainer
+    private let noteRepository: NoteRepository
 
     init() {
         let configuration = ModelConfiguration(cloudKitDatabase: .none)
@@ -25,6 +26,8 @@ struct papyrusApp: App {
         }
 
         let noteRepository = NoteRepository(modelContainer: modelContainer)
+        self.noteRepository = noteRepository
+        let noteReader = MCPNoteReader(modelContainer: modelContainer)
         let coordinator = NoteWindowCoordinator(repository: noteRepository)
         _noteWindowCoordinator = State(initialValue: coordinator)
 
@@ -37,6 +40,7 @@ struct papyrusApp: App {
         Task {
             await MCPServerManager.shared.startServer(
                 noteRepository: noteRepository,
+                noteReader: noteReader,
                 noteWindowCoordinator: coordinator
             )
         }
@@ -45,7 +49,7 @@ struct papyrusApp: App {
     var body: some Scene {
         WindowGroup(for: Note.ID.self) { $noteId in
             if let noteId {
-                NoteView(noteID: noteId)
+                NoteView(noteID: noteId, repository: noteRepository)
             }
         }
         .modelContainer(modelContainer)

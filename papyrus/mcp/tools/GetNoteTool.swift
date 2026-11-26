@@ -7,7 +7,7 @@ import Foundation
 import MCP
 
 nonisolated struct GetNoteTool: MCPTool {
-    let noteRepository: NoteRepository
+    let noteReader: MCPNoteReader
 
     let definition = Tool(
         name: "get_note",
@@ -30,7 +30,7 @@ nonisolated struct GetNoteTool: MCPTool {
               let id = UUID(uuidString: idString) else {
             return .failure("A valid note id is required.")
         }
-        guard let noteDetail = try await noteRepository.getNoteDetail(id: id) else {
+        guard let noteDetail = try await noteReader.getNoteDetail(id: id) else {
             return .failure("No note found with id \(id).")
         }
         let encoder = JSONEncoder()

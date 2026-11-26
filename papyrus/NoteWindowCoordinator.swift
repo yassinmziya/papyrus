@@ -12,11 +12,11 @@ final class NoteWindowCoordinator {
     }
 
     func prepareInitialWindows() throws {
-        let notes = try repository.getNoteSummaries().notes
-        if notes.isEmpty {
+        let noteIDs = try repository.getNoteIDs()
+        if noteIDs.isEmpty {
             _ = try createAndShowNote(markdown: "# Hello!\nThanks for using Papyrus!")
         } else {
-            enqueWindowRequests(for: notes.map(\.id))
+            enqueWindowRequests(for: noteIDs)
         }
     }
 

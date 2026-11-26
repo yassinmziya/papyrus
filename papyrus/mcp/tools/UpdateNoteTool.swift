@@ -8,6 +8,7 @@ import MCP
 
 nonisolated struct UpdateNoteTool: MCPTool {
     let noteRepository: NoteRepository
+    let noteReader: MCPNoteReader
 
     let definition = Tool(
         name: "update_note",
@@ -37,12 +38,24 @@ nonisolated struct UpdateNoteTool: MCPTool {
         guard let markdown = arguments?["markdown"]?.stringValue else {
             return .failure("Markdown is required.")
         }
-        guard let noteDetail = try await noteRepository.updateNote(id: id, markdown: markdown) else {
-            return .failure("No note found with id \(id).")
+        let noteDetail: NoteDetails
+        do {
+            noteDetail = try await updateAndReadNote(id: id, markdown: markdown)
+        } catch NoteRepositoryError.noteNotFound(let missingID) {
+            return .failure("No note found with id \(missingID).")
         }
 
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         return .text(String(decoding: try encoder.encode(noteDetail), as: UTF8.self))
+    }
+
+    @MainActor
+    private func updateAndReadNote(id: UUID, markdown: String) throws -> NoteDetails {
+        try noteRepository.updateNote(id: id, markdown: markdown)
+        guard let detail = try noteReader.getNoteDetail(id: id) else {
+            throw NoteRepositoryError.noteNotFound(id)
+        }
+        return detail
     }
 }

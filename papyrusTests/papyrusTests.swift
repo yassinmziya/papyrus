@@ -98,18 +98,20 @@ struct NoteUpdateTests {
 @MainActor
 struct NotePersistenceTests {
 
-    @Test func repositoryUpdatesNoteAndReturnsItsDetails() throws {
+    @Test func repositoryUpdatesNote() throws {
         try withTemporaryStore { url in
             let configuration = ModelConfiguration(url: url, cloudKitDatabase: .none)
             let container = try ModelContainer(for: Note.self, configurations: configuration)
             let repository = NoteRepository(modelContainer: container)
             let id = try repository.create(markdown: "# Before")
 
-            let details = try repository.updateNote(id: id, markdown: "# After\nbody")
+            try repository.updateNote(id: id, markdown: "# After\nbody")
 
-            #expect(details?.id == id)
-            #expect(details?.title == "After")
-            #expect(details?.markdown == "# After\nbody")
+            let descriptor = FetchDescriptor<Note>(predicate: #Predicate { $0.id == id })
+            let note = try #require(container.mainContext.fetch(descriptor).first)
+            #expect(note.id == id)
+            #expect(note.title == "After")
+            #expect(note.markdown == "# After\nbody")
         }
     }
 

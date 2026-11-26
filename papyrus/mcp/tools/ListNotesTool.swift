@@ -7,7 +7,7 @@ import Foundation
 import MCP
 
 nonisolated struct ListNotesTool: MCPTool {
-    let noteRepository: NoteRepository
+    let noteReader: MCPNoteReader
 
     let definition = Tool(
         name: "list_notes",
@@ -20,7 +20,7 @@ nonisolated struct ListNotesTool: MCPTool {
     )
 
     func call(arguments: [String: Value]?) async throws -> CallTool.Result {
-        let summaries = try await noteRepository.getNoteSummaries()
+        let summaries = try await noteReader.getNoteSummaries()
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         return .text((String(decoding: try encoder.encode(summaries), as: UTF8.self)))
