@@ -10,7 +10,7 @@ import SwiftUI
 
 @main
 struct papyrusApp: App {
-
+    @Environment(\.openWindow) var openWindow
     private let modelContainer: ModelContainer
 
     init() {
@@ -30,10 +30,12 @@ struct papyrusApp: App {
     }
 
     var body: some Scene {
-        Window("Bootstrap", id: "bootstrap-view") {
+        WindowGroup("Bootstrap", id: "bootstrap-view") {
             BootstrapView()
         }
         .modelContainer(modelContainer)
+        .restorationBehavior(.disabled)
+        .defaultSize(CGSize(width: .fourtyFiveX, height: .fourtyFiveX))
         
         WindowGroup(for: Note.ID.self) { $noteId in
             if let noteId {
@@ -44,11 +46,15 @@ struct papyrusApp: App {
         .commands {
             NoteCommands(modelContainer: modelContainer)
         }
-        .restorationBehavior(.disabled)
+        .restorationBehavior(.disabled) // BootstrapView handles restoration
+        .defaultSize(CGSize(width: .fourtyFiveX, height: .fourtyFiveX))
     }
 }
 
+/* MARK: - NoteCommands */
+
 struct NoteCommands: Commands {
+    @Environment(\.openWindow) private var openWindow
     private let noteRepository: NoteRepository
 
     init(modelContainer: ModelContainer) {

@@ -9,4 +9,5 @@ import Foundation
 
 extension CGFloat {
     static let halfX = 4.0
+    static let fourtyFiveX = 360.0
 }
