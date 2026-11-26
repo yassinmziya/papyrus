@@ -14,6 +14,7 @@ final class Note {
     private(set) var markdown: String = ""
     private(set) var createdAt: Date = Date()
     private(set) var updatedAt: Date = Date()
+    var frameDescriptor: String?
 
     init(markdown: String = "", now: Date = .now) {
         self.id = UUID()

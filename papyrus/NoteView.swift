@@ -63,6 +63,11 @@ private struct NoteContentView: View {
         .onChange(of: text) { oldValue, newValue in
             note.updateMarkdown(newValue)
         }
+        .background {
+            WindowFrameSaver(initialFrame: note.frameDescriptor) { frameDescriptor in
+                note.frameDescriptor = frameDescriptor
+            }
+        }
     }
 }
 
