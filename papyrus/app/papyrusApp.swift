@@ -49,7 +49,6 @@ struct papyrusApp: App {
 }
 
 struct NoteCommands: Commands {
-    @Environment(\.openWindow) private var openWindow
     private let noteRepository: NoteRepository
 
     init(modelContainer: ModelContainer) {
@@ -59,12 +58,13 @@ struct NoteCommands: Commands {
     var body: some Commands {
         // Replaces the default File > New Window (⌘N) menu item
         CommandGroup(replacing: .newItem) {
+            // BootstrapView opens the window when the new note appears in its query.
             Button("New Note") {
-                guard let noteID = try? noteRepository.create() else {
-                    print("Failed to create new note")
-                    return
+                do {
+                    _ = try noteRepository.create()
+                } catch {
+                    print("Failed to create new note: \(error)")
                 }
-                openWindow(value: noteID)
             }
             .keyboardShortcut("n", modifiers: .command)
         }
