@@ -39,7 +39,7 @@ struct NoteView: View {
 private struct NoteContentView: View {
     @Environment(\.modelContext) private var modelContext
     let note: Note
-    @State var text = ""
+//    @State var text = ""
     
     let configuration = {
         var configuration = MarkdownEditorConfiguration.default
@@ -52,17 +52,17 @@ private struct NoteContentView: View {
     
     var body: some View {
         NativeTextViewWrapper(
-            text: $text,
+            text: Binding(
+                get: {
+                    note.markdown
+                },
+                set: {
+                    note.updateMarkdown($0)
+                }),
             configuration: configuration,
             fontSize: 12
         )
         .padding(.halfX)
-        .onAppear {
-            text = note.markdown
-        }
-        .onChange(of: text) { oldValue, newValue in
-            note.updateMarkdown(newValue)
-        }
         .background {
             WindowFrameSaver(initialFrame: note.frameDescriptor) { frameDescriptor in
                 note.frameDescriptor = frameDescriptor

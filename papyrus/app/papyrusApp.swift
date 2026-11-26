@@ -11,6 +11,7 @@ import SwiftUI
 @main
 struct papyrusApp: App {
     @Environment(\.openWindow) var openWindow
+    @State private var noteWindowCoordinator: NoteWindowCoordinator
     private let modelContainer: ModelContainer
 
     init() {
@@ -24,19 +25,24 @@ struct papyrusApp: App {
         }
 
         let noteRepository = NoteRepository(modelContainer: modelContainer)
+        let coordinator = NoteWindowCoordinator(repository: noteRepository)
+        _noteWindowCoordinator = State(initialValue: coordinator)
+
+        do {
+            try coordinator.prepareInitialWindows()
+        } catch {
+            print("[papyrusApp] Failed to prepare initial note windows: \(error)")
+        }
+
         Task {
-            await MCPServerManager.shared.startServer(noteRepository: noteRepository)
+            await MCPServerManager.shared.startServer(
+                noteRepository: noteRepository,
+                noteWindowCoordinator: coordinator
+            )
         }
     }
 
     var body: some Scene {
-        WindowGroup("Bootstrap", id: "bootstrap-view") {
-            BootstrapView()
-        }
-        .modelContainer(modelContainer)
-        .restorationBehavior(.disabled)
-        .defaultSize(CGSize(width: .fourtyFiveX, height: .fourtyFiveX))
-        
         WindowGroup(for: Note.ID.self) { $noteId in
             if let noteId {
                 NoteView(noteID: noteId)
@@ -44,30 +50,30 @@ struct papyrusApp: App {
         }
         .modelContainer(modelContainer)
         .commands {
-            NoteCommands(modelContainer: modelContainer)
+            NoteCommands(noteWindowCoordinator: noteWindowCoordinator)
         }
-        .restorationBehavior(.disabled) // BootstrapView handles restoration
+        .onChange(of: noteWindowCoordinator.pendingWindowIDs, initial: true) {
+            for id in noteWindowCoordinator.takeWindowRequests() {
+                openWindow(value: id)
+            }
+        }
+        .restorationBehavior(.disabled)
         .defaultSize(CGSize(width: .fourtyFiveX, height: .fourtyFiveX))
+        .defaultLaunchBehavior(.suppressed)
     }
 }
 
 /* MARK: - NoteCommands */
 
 struct NoteCommands: Commands {
-    @Environment(\.openWindow) private var openWindow
-    private let noteRepository: NoteRepository
-
-    init(modelContainer: ModelContainer) {
-        noteRepository = NoteRepository(modelContainer: modelContainer)
-    }
+    let noteWindowCoordinator: NoteWindowCoordinator
 
     var body: some Commands {
         // Replaces the default File > New Window (⌘N) menu item
         CommandGroup(replacing: .newItem) {
-            // BootstrapView opens the window when the new note appears in its query.
             Button("New Note") {
                 do {
-                    _ = try noteRepository.create()
+                    _ = try noteWindowCoordinator.createAndShowNote()
                 } catch {
                     print("Failed to create new note: \(error)")
                 }

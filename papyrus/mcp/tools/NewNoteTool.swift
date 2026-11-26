@@ -6,7 +6,7 @@
 import MCP
 
 nonisolated struct NewNoteTool: MCPTool {
-    let noteRepository: NoteRepository
+    let noteWindowCoordinator: NoteWindowCoordinator
 
     let definition = Tool(
         name: "new_note",
@@ -33,7 +33,7 @@ nonisolated struct NewNoteTool: MCPTool {
         // Note derives its title from the first line, so a title becomes a heading.
         let markdown = title.map { "# \($0)\n\n\(body)" } ?? body
 
-        let id = try await noteRepository.create(markdown: markdown)
+        let id = try await noteWindowCoordinator.createAndShowNote(markdown: markdown)
         return .text("Created note \(id).")
     }
 }

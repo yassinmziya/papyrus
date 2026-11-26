@@ -25,12 +25,12 @@ class MCPServerManager {
         self.httpServer = HTTPServer(address: address)
     }
 
-    func startServer(noteRepository: NoteRepository) async {
+    func startServer(noteRepository: NoteRepository, noteWindowCoordinator: NoteWindowCoordinator) async {
         guard !isStarted else { return }
         isStarted = true
 
         let router = MCPSessionRouter {
-            await Self.makeServer(noteRepository: noteRepository)
+            await Self.makeServer(noteRepository: noteRepository, noteWindowCoordinator: noteWindowCoordinator)
         }
         await setupRoutes(router: router)
         do {
@@ -40,7 +40,10 @@ class MCPServerManager {
         }
     }
 
-    private nonisolated static func makeServer(noteRepository: NoteRepository) async -> Server {
+    private nonisolated static func makeServer(
+        noteRepository: NoteRepository,
+        noteWindowCoordinator: NoteWindowCoordinator
+    ) async -> Server {
         let server = Server(
             name: "papyrus",
             version: "1.0.0",
@@ -52,13 +55,17 @@ class MCPServerManager {
                 tools: .init(listChanged: true)
             )
         )
-        await registerTools(on: server, noteRepository: noteRepository)
+        await registerTools(on: server, noteRepository: noteRepository, noteWindowCoordinator: noteWindowCoordinator)
         return server
     }
 
-    private nonisolated static func registerTools(on server: Server, noteRepository: NoteRepository) async {
+    private nonisolated static func registerTools(
+        on server: Server,
+        noteRepository: NoteRepository,
+        noteWindowCoordinator: NoteWindowCoordinator
+    ) async {
         let tools: [any MCPTool] = [
-            NewNoteTool(noteRepository: noteRepository),
+            NewNoteTool(noteWindowCoordinator: noteWindowCoordinator),
             ListNotesTool(noteRepository: noteRepository),
             GetNoteTool(noteRepository: noteRepository),
             UpdateNoteTool(noteRepository: noteRepository),
