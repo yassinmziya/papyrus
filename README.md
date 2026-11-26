@@ -5,7 +5,8 @@ AI agent can create and edit your notes while you work in the same window.
 
 ## Getting started
 
-You need a Mac running macOS 26.6 or later and Xcode 26 (from the App Store).
+You need a Mac running macOS 26.6 or later. Use Xcode 27.1; Xcode 26 cannot open
+the current project file format.
 
 1. Clone the repo and open the project:
 
@@ -36,17 +37,49 @@ curl http://127.0.0.1:7777/health
 
 Point agents at `http://127.0.0.1:7777/mcp` with the HTTP (streamable) transport. Each agent gets its own session, keyed by the `Mcp-Session-Id` header. The `new_note` tool creates a note and opens its window.
 
+| Tool | Behavior |
+| --- | --- |
+| `new_note` | Creates and saves a note, then requests its window. Accepts optional title and body fields. |
+| `list_notes` | Returns note IDs, titles, and update times. |
+| `get_note` | Returns a note's full markdown and metadata by ID. |
+| `update_note` | Replaces a note's full markdown, saves it, and returns the updated details. |
+
+## Notes and windows
+
+At launch, Papyrus fetches saved note IDs and queues their windows for opening.
+If the store is empty, it creates and saves a welcome note instead.
+`NoteWindowCoordinator` handles these requests and new notes from both Command-N
+and MCP. The SwiftUI scene observes the queue and calls `openWindow`.
+
+The app no longer presents a bootstrap window. Automatic launch presentation and
+SwiftUI restoration are disabled because the coordinator handles opening notes.
+
+SwiftUI reads notes through ID-filtered `@Query` instances. The editor binds directly
+to the note's markdown, so MCP updates do not depend on a separate editor text copy.
+`NoteRepository` centralizes creation, editing, deletion, and window-position writes.
+UI mutations use SwiftData autosave; note creation and MCP updates save explicitly.
+
+`MCPNoteReader` provides summary and detail snapshots for MCP responses. It and the
+repository share the same container's main context. Startup uses the repository's
+ID query rather than MCP response models.
+
+Currently, `NoteView.onDisappear` deletes its note. Closing a note window is not a
+hide action, and disappearance is not limited to an explicit window close.
+
 ## Project layout
 
 | Path | What it is |
 | --- | --- |
 | `papyrus/app/papyrusApp.swift` | App entry point. Owns the SwiftData container, starts the MCP server, declares one window per note, and adds File > New Note (⌘N). |
-| `papyrus/app/BootstrapView.swift` | Launch window that reopens a window for every saved note and opens one for each new note. |
-| `papyrus/Note.swift` | The `Note` SwiftData model. Stores raw markdown plus metadata. |
-| `papyrus/NoteRepository.swift` | Main-actor access to notes, shared by the menu and MCP tools. |
-| `papyrus/NoteView.swift` | The editor for a single note. |
+| `papyrus/notes/NoteWindowCoordinator.swift` | Queues window requests and prepares saved or welcome notes at startup. |
+| `papyrus/notes/Note.swift` | The `Note` SwiftData model. Stores raw markdown plus metadata. |
+| `papyrus/notes/NoteRepository.swift` | Shared main-actor note mutations and startup ID fetching. |
+| `papyrus/notes/NoteView.swift` | Reactive note query, model-backed editor binding, and repository-routed UI writes. |
+| `papyrus/windows/` | Window-frame restoration and move/resize observation. |
+| `papyrus/mcp/MCPNoteReader.swift` | MCP-specific read queries and summary/detail response models. |
 | `papyrus/mcp/MCPServerManager.swift` | HTTP routes, MCP server setup, and tool handlers. |
 | `papyrus/mcp/MCPSessionRouter.swift` | Gives each agent its own MCP server and transport, keyed by session ID. |
+| `papyrus/mcp/tools/` | MCP tool definitions and handlers. |
 | `papyrus/utils/` | Small shared extensions. |
 | `papyrusTests/` | Unit tests. Run with ⌘U. |
 | `papyrusUITests/` | UI tests. |
