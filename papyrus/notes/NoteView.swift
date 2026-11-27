@@ -63,7 +63,7 @@ private struct NoteContentView: View {
             configuration: configuration,
             fontSize: CGFloat(fontSize.wrappedValue)
         )
-        .padding(.halfX)
+        .padding(.horizontal, .halfX)
         .background {
             HStack {
                 Button("Increase Font Size") {
