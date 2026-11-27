@@ -38,7 +38,7 @@ struct NoteView: View {
 }
 
 private struct NoteContentView: View {
-    let note: Note
+    @Bindable var note: Note
     let repository: NoteRepository
     
     let configuration = {
@@ -51,6 +51,7 @@ private struct NoteContentView: View {
     }()
     
     var body: some View {
+        let fontSize = $note.fontSize
         NativeTextViewWrapper(
             text: Binding(
                 get: {
@@ -60,9 +61,23 @@ private struct NoteContentView: View {
                     repository.updateNote(note, markdown: $0)
                 }),
             configuration: configuration,
-            fontSize: 12
+            fontSize: CGFloat(fontSize.wrappedValue)
         )
         .padding(.halfX)
+        .background {
+            HStack {
+                Button("Increase Font Size") {
+                    fontSize.wrappedValue += 1
+                }
+                .keyboardShortcut("+", modifiers: .command)
+                Button("Decrease Font Size") {
+                    fontSize.wrappedValue = max(1, fontSize.wrappedValue - 1)
+                }
+                .keyboardShortcut("-", modifiers: .command)
+            }
+            .frame(width: 0, height: 0)
+            .opacity(0)
+        }
         .background {
             WindowFrameSaver(initialFrame: note.frameDescriptor) { frameDescriptor in
                 repository.updateFrame(note, frameDescriptor: frameDescriptor)
